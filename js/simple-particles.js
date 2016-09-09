@@ -36,14 +36,15 @@ var ctx = el.getContext('2d'),
     height = el.offsetHeight,
     mouse = { x: width * 0.5, y: height * 0.5 },
     particles = [],
-    i = 0
+    i = 0,
+    ticks = 0
 
 el.setAttribute('width', width)
 el.setAttribute('height', height)
 
 ctx.globalCompositeOperation = 'color-dodge'
 
-for (i; i < 200; i++)
+for (i; i < 10; i++)
   particles[i] = new Particle(Math.random() * width, Math.random() * height)
 
 el.addEventListener('mousemove', move)
@@ -57,7 +58,9 @@ function move(e) {
 
 function tick() {
   let i = 0, len = particles.length;
-  requestAnimationFrame(tick);
+  if(ticks <= 2000) {
+    requestAnimationFrame(tick);
+  }
   ctx.clearRect(0, 0, width, height);
   ctx.beginPath()
   for(i; i < len; i++) {
@@ -65,6 +68,7 @@ function tick() {
     particle.attract(mouse.x, mouse.y);
     particle.integrate();
     particle.draw();
+    ticks++
   }
 
     ctx.strokeStyle = "hsl(" + Math.random() * 30 + ", 100%, 50%)"
